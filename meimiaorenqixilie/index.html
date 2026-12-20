@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美妙人凄系列_华语都市情感剧_音乐影像企划</title>
+<meta name="description" content="美妙人凄系列是华语都市情感剧与音乐影像企划品牌，涵盖剧集宇宙、角色志、幕后制作与官网限定企划，记录城市情感故事。">
+<meta name="keywords" content="美妙人凄系列,华语都市情感剧,音乐影像企划">
+<meta property="og:title" content="美妙人凄系列_华语都市情感剧_音乐影像企划">
+<meta property="og:description" content="美妙人凄系列官方站点：剧集宇宙、角色志、幕后制作与官网限定企划。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#4a3f8f;
+  --brand-2:#7b6cd9;
+  --brand-3:#e05a6b;
+  --ink:#201d2e;
+  --ink-2:#4b4763;
+  --muted:#6f6b85;
+  --line:#ddd9ee;
+  --bg:#f6f5fc;
+  --card:#ffffff;
+  --soft:#eeeafd;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(74,63,143,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13px,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand-2);color:#fff}
+.container{width:min(1140px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:100;
+  background:rgba(246,245,252,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-row{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.1rem;letter-spacing:.5px;color:var(--ink)}
+.logo .mark{
+  width:2.1rem;height:2.1rem;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-3));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:700;
+}
+.logo span sub{font-size:.62rem;color:var(--muted);letter-spacing:0}
+nav.main ul{list-style:none;display:flex;gap:.3rem;margin:0;padding:0}
+nav.main a{
+  display:block;padding:.45rem .7rem;border-radius:999px;color:var(--ink-2);
+  font-size:.94rem;transition:background .2s,color .2s;
+}
+nav.main a:hover,nav.main a:focus-visible{background:var(--soft);color:var(--brand);text-decoration:none}
+.burger{
+  display:none;width:2.6rem;height:2.6rem;border:1px solid var(--line);border-radius:12px;
+  background:#fff;cursor:pointer;padding:.55rem;flex-direction:column;justify-content:space-between;
+}
+.burger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+@media (max-width:860px){
+  .burger{display:flex}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);
+    display:none;
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;padding:.5rem .9rem 1rem}
+  nav.main a{padding:.7rem .6rem;border-radius:10px}
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1000px 420px at 85% -10%,rgba(224,90,107,.20),transparent 60%),
+    radial-gradient(900px 400px at 0% 20%,rgba(123,108,217,.28),transparent 62%),
+    linear-gradient(160deg,#efecfd 0%,#f8f7ff 55%,#eef7fb 100%);
+  padding:clamp(2.4rem,6vw,4.8rem) 0 clamp(2rem,5vw,3.6rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.tagline{
+  display:inline-block;font-size:.8rem;letter-spacing:2px;color:var(--brand);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;
+  margin-bottom:1rem;
+}
+h1{
+  font-size:clamp(1.8rem,4.4vw,3rem);line-height:1.28;margin:0 0 .9rem;letter-spacing:-.5px;
+}
+h1 em{font-style:normal;color:var(--brand);background:linear-gradient(transparent 62%,rgba(123,108,217,.25) 62%)}
+.lead{color:var(--ink-2);font-size:clamp(.98rem,1.2vw,1.08rem);margin:0 0 1.5rem;max-width:38em}
+.cta-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.35rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .2s,background .2s;
+  font-family:inherit;
+}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 20px rgba(74,63,143,.28)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(74,63,143,.34);text-decoration:none}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--brand-2);color:var(--brand);transform:translateY(-2px);text-decoration:none}
+.hero-facts{display:flex;gap:1.6rem;flex-wrap:wrap;padding-top:1rem;border-top:1px dashed var(--line)}
+.hero-facts div strong{display:block;font-size:1.35rem;color:var(--brand)}
+.hero-facts div small{color:var(--muted);font-size:.82rem;letter-spacing:.5px}
+.hero-art{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff}
+.hero-art img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero-art .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:1.6rem 1.1rem .9rem;
+  background:linear-gradient(transparent,rgba(32,29,46,.78));color:#fff;font-size:.86rem;
+}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+
+/* section generic */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.sec-head{margin-bottom:1.8rem;max-width:44em}
+.sec-head .eyebrow{color:var(--brand-2);font-weight:700;letter-spacing:2px;font-size:.78rem;margin:0 0 .4rem}
+h2{font-size:clamp(1.35rem,2.6vw,2rem);margin:0 0 .6rem;line-height:1.35}
+h3{font-size:clamp(1.05rem,1.6vw,1.22rem);margin:0 0 .5rem}
+.sec-head p{color:var(--ink-2);margin:0}
+p{margin:0 0 1rem}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* universe cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand-2)}
+.card .num{font-size:.78rem;color:var(--brand-3);font-weight:700;letter-spacing:1.5px}
+.card p{color:var(--ink-2);font-size:.94rem;margin-bottom:0}
+@media (max-width:900px){.grid-3{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.grid-3{grid-template-columns:1fr}}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem;align-items:center}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1.05rem;
+  font-size:.9rem;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-wrap{margin-left:auto;position:relative}
+.search-wrap input{
+  font-family:inherit;font-size:.9rem;padding:.55rem 1rem .55rem 2.2rem;border-radius:999px;
+  border:1px solid var(--line);background:#fff;min-width:15rem;color:var(--ink);
+}
+.search-wrap::before{
+  content:"⌕";position:absolute;left:.8rem;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1.1rem;
+}
+@media (max-width:640px){.search-wrap{margin-left:0;width:100%}.search-wrap input{width:100%;min-width:0}}
+
+.drama-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.drama{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.drama:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.drama .thumb{position:relative;overflow:hidden}
+.drama .thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.drama:hover .thumb img{transform:scale(1.06)}
+.badge{
+  position:absolute;top:.8rem;left:.8rem;background:rgba(32,29,46,.82);color:#fff;
+  font-size:.74rem;padding:.22rem .7rem;border-radius:999px;letter-spacing:.5px;
+}
+.drama-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.drama-body .meta{font-size:.8rem;color:var(--muted);margin-bottom:.4rem}
+.drama-body p{font-size:.92rem;color:var(--ink-2);flex:1}
+.card-actions{display:flex;align-items:center;gap:.5rem;padding-top:.4rem}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:.35rem .8rem;font-size:.85rem;color:var(--ink-2);cursor:pointer;
+  font-family:inherit;transition:all .18s;
+}
+.icon-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.icon-btn.liked{background:#fdeef0;border-color:var(--brand-3);color:var(--brand-3)}
+.icon-btn.saved{background:var(--soft);border-color:var(--brand-2);color:var(--brand)}
+.empty-note{grid-column:1/-1;text-align:center;color:var(--muted);padding:2.5rem 1rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+@media (max-width:900px){.drama-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.drama-grid{grid-template-columns:1fr}}
+
+/* characters */
+.char-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.char{
+  display:grid;grid-template-columns:96px 1fr;gap:1.1rem;align-items:start;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;
+}
+.char img{width:96px;height:96px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.char p{font-size:.93rem;color:var(--ink-2);margin:.2rem 0 .5rem}
+.char .role{font-size:.78rem;color:var(--brand-3);font-weight:700}
+.char .quote{font-size:.85rem;color:var(--brand);font-style:italic}
+@media (max-width:760px){.char-list{grid-template-columns:1fr}}
+@media (max-width:420px){.char{grid-template-columns:72px 1fr;gap:.8rem}.char img{width:72px;height:72px}}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:9px;top:.4rem;bottom:.4rem;width:2px;background:linear-gradient(var(--brand-2),var(--brand-3))}
+.timeline li{position:relative;padding:0 0 1.5rem 2.4rem}
+.timeline li::before{
+  content:"";position:absolute;left:3px;top:.55rem;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand-2);
+}
+.timeline time{display:block;font-size:.82rem;color:var(--brand-2);font-weight:700;letter-spacing:1px}
+.timeline p{font-size:.94rem;color:var(--ink-2);margin:.15rem 0 0}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem 1rem;text-align:center;
+  transition:transform .2s,box-shadow .2s;
+}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.stat strong{display:block;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--brand);line-height:1.2}
+.stat span{font-size:.86rem;color:var(--muted)}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+
+/* FAQ */
+.faq{max-width:52rem;margin-inline:auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;font-family:inherit;font-size:1rem;font-weight:600;
+  color:var(--ink);padding:1rem 3rem 1rem 1.2rem;cursor:pointer;position:relative;
+}
+.faq-q::after{
+  content:"+";position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);
+  color:var(--brand-2);font-size:1.3rem;transition:transform .25s;
+}
+.faq-q[aria-expanded="true"]::after{transform:translateY(-50%) rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease}
+.faq-a p{padding:0 1.2rem 1.1rem;margin:0;color:var(--ink-2);font-size:.94rem}
+.faq-item.open .faq-a{max-height:26rem}
+
+/* CTA banner */
+.cta-banner{
+  background:linear-gradient(135deg,#3b3274,#6a5bcf 55%,#c65d6f);
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  box-shadow:0 18px 40px rgba(74,63,143,.28);
+}
+.cta-banner h2{color:#fff}
+.cta-banner p{color:rgba(255,255,255,.88);margin-bottom:0}
+.cta-banner .btn.primary{background:#fff;color:var(--brand);box-shadow:none}
+.cta-banner .btn.primary:hover{background:#f1eeff}
+.cta-banner .btn.light-border{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
+@media (max-width:760px){.cta-banner{grid-template-columns:1fr}}
+
+/* footer */
+footer.site{background:#1d1a2b;color:#c8c4dd;padding:2.6rem 0 1.6rem;margin-top:0}
+footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:1.6rem}
+footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;letter-spacing:.5px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:.5rem;font-size:.9rem}
+footer a{color:#c8c4dd}
+footer a:hover,footer a:focus{color:#fff}
+footer .about{font-size:.9rem;line-height:1.8;max-width:26em}
+.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;font-size:.82rem;color:#8f8aa8;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media (max-width:860px){footer .cols{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){footer .cols{grid-template-columns:1fr}}
+
+/* utilities */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+  background:#201d2e;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:300;box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.top-btn{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 10px 24px rgba(74,63,143,.4);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:150;
+}
+.top-btn.show{opacity:1;pointer-events:auto}
+.top-btn:hover{transform:translateY(-3px)}
+.fade-in{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .fade-in{opacity:1;transform:none}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="container head-row">
+    <a class="logo" href="#main" aria-label="美妙人凄系列 首页">
+      <span class="mark" aria-hidden="true">美</span>
+      <span>美妙人凄系列</span>
+    </a>
+    <button class="burger" id="burger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mainnav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#universes">剧集宇宙</a></li>
+        <li><a href="#dramas">作品列表</a></li>
+        <li><a href="#characters">角色志</a></li>
+        <li><a href="#behind">幕后制作</a></li>
+        <li><a href="#miles">年度大事</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <span class="tagline">华语都市情感剧 · 音乐影像企划</span>
+        <h1 id="hero-title">美妙人凄系列：把<em>城市里的情感</em>写成一封信，交给屏幕那头的你</h1>
+        <p class="lead" id="hero-desc">美妙人凄系列是一套以都市生活为底色的连续剧集与音乐影像企划。从深夜便利店的灯、末班地铁的座位，到老小区的楼梯间，我们把那些被忽略的瞬间收进镜头，用三季主线剧、番外短篇与原创配乐，记录普通人在相遇与离别之间的呼吸。</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#dramas">浏览系列作品</a>
+          <a class="btn ghost" href="#behind">了解幕后制作</a>
+        </div>
+        <div class="hero-facts">
+          <div><strong>3</strong><small>主线剧季</small></div>
+          <div><strong>12</strong><small>番外短篇</small></div>
+          <div><strong>46</strong><small>原创配乐</small></div>
+          <div><strong>1.8亿</strong><small>累计播放</small></div>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=70" alt="夜色中的城市街道与路灯，呼应美妙人凄系列的都市情感主题" loading="eager">
+        <figcaption class="cap">第一季《雨落之后》取景于老城区骑楼街，夜戏占据了全剧四成篇幅。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="universes" aria-labelledby="uni-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">SERIES UNIVERSE</p>
+        <h2 id="uni-title">美妙人凄系列的三个叙事宇宙</h2>
+        <p>系列不是单一故事，而是三组共享世界观、彼此呼应的影像群落。它们各自独立成篇，又在人物与场景上暗中相连。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="num">UNIVERSE 01</span>
+          <h3>主线剧·季节三部曲</h3>
+          <p>《雨落之后》《风来之前》《灯亮之时》构成美妙人凄系列的主线。三条时间线分别落在同一座城市的三个季节，讲述同一批人如何在错过与重逢中学会表达。剧中反复出现的旧信箱、磁带机和顶楼水塔，是串联三季的视觉密码。</p>
+        </article>
+        <article class="card">
+          <span class="num">UNIVERSE 02</span>
+          <h3>番外短篇·十二个夜晚</h3>
+          <p>十二支十五分钟短篇，每支只写一个夜晚。便利店员、修车师傅、婚礼摄影师、夜班护士——他们大多只出现一次，却在主线剧中留下过一句台词。短篇采用手持摄影与自然光，强调记录感与克制的情绪。</p>
+        </article>
+        <article class="card">
+          <span class="num">UNIVERSE 03</span>
+          <h3>音乐影像·纸声集</h3>
+          <p>美妙人凄系列的原创配乐企划，每季推出八支音乐影像。创作者将歌词拆成片段，交由不同导演拍成三分钟短片，再在季终剪辑成一支长片。音乐影像与剧集共用场景，被视为系列的情绪旁白。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="dramas" class="alt" aria-labelledby="drama-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">WORKS</p>
+        <h2 id="drama-title">系列作品一览与筛选</h2>
+        <p>按季别或题材筛选，也可以用关键词搜索标题与简介。喜欢某部作品时可以点收藏，或为它点赞。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="作品筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="主线" aria-pressed="false">主线剧</button>
+        <button class="chip" data-filter="番外" aria-pressed="false">番外短篇</button>
+        <button class="chip" data-filter="音乐" aria-pressed="false">音乐影像</button>
+        <div class="search-wrap">
+          <label class="skip" for="searchInput">搜索美妙人凄系列作品</label>
+          <input id="searchInput" type="search" placeholder="搜索作品标题或简介" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="drama-grid" id="dramaGrid">
+
+        <article class="drama" data-cat="主线" data-title="雨落之后 都市情感剧" data-desc="老城区骑楼街 深夜便利店 错过与重逢 第一季">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=800&q=70" alt="雨夜街道与积水倒影，《雨落之后》第一季主视觉" loading="lazy">
+            <span class="badge">主线剧 · 第一季</span>
+          </div>
+          <div class="drama-body">
+            <div class="meta">2024 / 24集 / 都市情感</div>
+            <h3>雨落之后</h3>
+            <p>以一场持续四十天的暴雨为背景，讲述骑楼街上的四户人家如何在同一盏路灯下各自面对旧账与新生。美妙人凄系列的开篇，奠定了克制、温热的叙事基调。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="1286" type="button" aria-label="为《雨落之后》点赞">♥ <span class="cnt">1286</span></button>
+              <button class="icon-btn save" type="button" aria-label="收藏《雨落之后》">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="drama" data-cat="主线" data-title="风来之前 都市情感剧" data-desc="末班地铁 摄影师 告别 第二季">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=70" alt="城市夜景与车流长曝光，《风来之前》第二季场景" loading="lazy">
+            <span class="badge">主线剧 · 第二季</span>
+          </div>
+          <div class="drama-body">
+            <div class="meta">2025 / 26集 / 都市情感</div>
+            <h3>风来之前</h3>
+            <p>季节转入初秋，主角成长为独立摄影师。这一季把镜头交给“离开”这件事：有人搬离老城，有人告别一段关系。美妙人凄系列在第二季放大了城市流动感。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="964" type="button" aria-label="为《风来之前》点赞">♥ <span class="cnt">964</span></button>
+              <button class="icon-btn save" type="button" aria-label="收藏《风来之前》">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="drama" data-cat="主线" data-title="灯亮之时 都市情感剧" data-desc="老小区 天台 和解 第三季">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=70" alt="傍晚窗边的温柔人像，《灯亮之时》第三季主角" loading="lazy">
+            <span class="badge">主线剧 · 第三季</span>
+          </div>
+          <div class="drama-body">
+            <div class="meta">2026 / 28集 / 都市情感</div>
+            <h3>灯亮之时</h3>
+            <p>系列第三季回到起点所在的街区，用一场社区拆迁前的告别聚餐收束所有伏笔。美妙人凄系列在这里完成情绪闭环：不是每个人都得到答案，但每个人都把灯点亮了。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="1543" type="button" aria-label="为《灯亮之时》点赞">♥ <span class="cnt">1543</span></button>
+              <button class="icon-btn save" type="button" aria-label="收藏《灯亮之时》">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="drama" data-cat="番外" data-title="十二个夜晚 番外短篇" data-desc="便利店 夜班护士 短篇 记录感">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=70" alt="夜间便利店灯光与街道，《十二个夜晚》番外短篇画面" loading="lazy">
+            <span class="badge">番外短篇</span>
+          </div>
+          <div class="drama-body">
+            <div class="meta">2025 / 12支 × 15分钟 / 纪录剧情</div>
+            <h3>十二个夜晚</h3>
+            <p>美妙人凄系列的番外短篇集，采用近乎纪录片的拍摄方式。每支短片只写一个夜晚的一段相遇，被观众称为“城市夜归人的碎片日记”。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="712" type="button" aria-label="为《十二个夜晚》点赞">♥ <span class="cnt">712</span></button>
+              <button class="icon-btn save" type="button" aria-label="收藏《十二个夜晚》">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="drama" data-cat="音乐" data-title="纸声集 音乐影像企划" data-desc="原创配乐 音乐影像 三分钟短片">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=70" alt="录音棚内的耳机与调音台，《纸声集》音乐影像制作现场" loading="lazy">
+            <span class="badge">音乐影像</span>
+          </div>
+          <div class="drama-body">
+            <div class="meta">2025 / 8支短片 / 原创配乐</div>
+            <h3>纸声集</h3>
+            <p>美妙人凄系列的音乐影像企划。八支三分钟短片与剧中配乐一一对应，使用同一批场景与演员，被视为系列真正的“情绪旁白”。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="538" type="button" aria-label="为《纸声集》点赞">♥ <span class="cnt">538</span></button>
+              <button class="icon-btn save" type="button" aria-label="收藏《纸声集》">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="drama" data-cat="音乐" data-title="回家的路 系列主题曲" data-desc="主题曲 合唱 片尾">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1461784121038-f088ca1e7714?auto=format&fit=crop&w=800&q=70" alt="舞台上唱歌的歌者与暖色灯光，系列主题曲录制现场" loading="lazy">
+            <span class="badge">音乐影像</span>
+          </div>
+          <div class="drama-body">
+            <div class="meta">2026 / 单曲 / 系列主题曲</div>
+            <h3>回家的路</h3>
+            <p>美妙人凄系列第三季主题曲，由剧中演员合唱完成。副歌部分混入真实拍摄时的环境声，让每一句“回家”都带着街区的呼吸。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="889" type="button" aria-label="为《回家的路》点赞">♥ <span class="cnt">889</span></button>
+              <button class="icon-btn save" type="button" aria-label="收藏《回家的路》">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-note" id="emptyNote" hidden>没有找到匹配的作品，试试更换筛选条件或搜索其他关键词。</p>
+    </div>
+  </section>
+
+  <section id="characters" aria-labelledby="char-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">CHARACTERS</p>
+        <h2 id="char-title">角色志：四个留在街区里的人</h2>
+        <p>美妙人凄系列的人物大多并不耀眼，他们身上有一种“把日子过下去”的钝感。以下四位贯穿三季，是系列的情感锚点。</p>
+      </div>
+      <div class="char-list">
+        <article class="char">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=70" alt="年轻女性的侧面肖像，对应美妙人凄系列角色沈见月" loading="lazy">
+          <div>
+            <span class="role">沈见月 · 修表铺学徒</span>
+            <h3>在雨里数秒针的人</h3>
+            <p>她继承了外婆的修表铺，最擅长把停摆的旧表重新走起来。第三季她第一次为自己修一块表，也第一次承认自己一直等着某个人回来。</p>
+            <p class="quote">“时间没坏，只是有人把它停在那里。” </p>
+          </div>
+        </article>
+        <article class="char">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=70" alt="年轻男性的黑白肖像，对应美妙人凄系列角色林拾" loading="lazy">
+          <div>
+            <span class="role">林拾 · 夜班摄影师</span>
+            <h3>把告别拍成照片的人</h3>
+            <p>他用一台老式相机记录整座城市，却始终没有拍下自己的家。第二季他带着行李离开老城，又在季终那晚回到骑楼街，只为拍一张没人看镜头的合影。</p>
+            <p class="quote">“快门响的时候，她刚好转过身。” </p>
+          </div>
+        </article>
+        <article class="char">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=70" alt="中年女性的微笑特写，对应美妙人凄系列角色周娣" loading="lazy">
+          <div>
+            <span class="role">周娣 · 便利店店长</span>
+            <h3>整条街的深夜灯</h3>
+            <p>她把便利店开成半个客厅，记得每位常客要几分糖的热饮。番外短篇里，她是十二个夜晚中出现最多次的背景人物，也是系列最温暖的注脚。</p>
+            <p class="quote">“灯亮着，就说明有人在等。” </p>
+          </div>
+        </article>
+        <article class="char">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=400&q=70" alt="年轻男性在街灯下的侧影，对应美妙人凄系列角色阿周" loading="lazy">
+          <div>
+            <span class="role">阿周 · 外卖骑手</span>
+            <h3>熟悉每条小巷的人</h3>
+            <p>他能闭着眼说出老城区所有近道，却在第三季决定停下来。美妙人凄系列通过他的视角，把整座城市的纵深拼成一张活地图。</p>
+            <p class="quote">“我送过很多人回家，就是没人送我。” </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="behind" class="alt" aria-labelledby="behind-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">BEHIND THE SCENES</p>
+        <h2 id="behind-title">幕后制作：把真实的光留在镜头里</h2>
+        <p>美妙人凄系列坚持自然光、实景拍摄与同期录音。以下数字与做法来自三季拍摄的现场记录。</p>
+      </div>
+      <div class="stats" style="margin-bottom:1.8rem">
+        <div class="stat"><strong>92%</strong><span>实景拍摄比例</span></div>
+        <div class="stat"><strong>410</strong><span>连续拍摄天数</span></div>
+        <div class="stat"><strong>17</strong><span>取景街区</span></div>
+        <div class="stat"><strong>46</strong><span>原创配乐曲目</span></div>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>自然光优先</h3>
+          <p>夜戏尽量使用场景本身的照明：路灯、便利店灯箱、住户窗光。美妙人凄系列的影像质感因此带有一种不被打磨的微噪，导演组称之为“生活本身的颗粒”。</p>
+        </article>
+        <article class="card">
+          <h3>同期录音</h3>
+          <p>系列几乎不使用后期补录的对白。雨声、车流、锅铲与拖鞋声都来自现场，观众听到的是角色的呼吸，而不是配音棚里的干净空间。</p>
+        </article>
+        <article class="card">
+          <h3>演员共创</h3>
+          <p>每季拍摄前，制作组会与演员共同走访街区两周。许多台词来自走访记录，美妙人凄系列因此保有一种口述史的质地，人物的乡音与停顿都被保留下来。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="miles" aria-labelledby="miles-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">MILESTONES</p>
+        <h2 id="miles-title">年度大事记：美妙人凄系列的三年</h2>
+        <p>从一支试播短片到三季完整宇宙，以下是系列走到今天的关键节点。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2023-05">2023 · 05</time>
+          <h3>试播短片《雨落之后·序》</h3>
+          <p>以不到二十人的小型团队完成，在骑楼街连续拍摄五个雨夜。这支短片后来成为美妙人凄系列第一季第一集的雏形。</p>
+        </li>
+        <li>
+          <time datetime="2024-03">2024 · 03</time>
+          <h3>第一季《雨落之后》上线</h3>
+          <p>24集全部实景完成，播出后以“最不像偶像剧的都市情感剧”被讨论，系列正式定名美妙人凄系列，并确定三季结构。</p>
+        </li>
+        <li>
+          <time datetime="2025-01">2025 · 01</time>
+          <h3>番外短篇《十二个夜晚》发布</h3>
+          <p>十二支短篇以周更形式发布，全部使用同一批夜班场景。系列首次尝试纪录化拍摄，获得城市影像展的展映邀请。</p>
+        </li>
+        <li>
+          <time datetime="2025-09">2025 · 09</time>
+          <h3>第二季《风来之前》与《纸声集》</h3>
+          <p>主线剧与音乐影像同步上线，原创配乐首次以实体唱片形式发行。美妙人凄系列的音乐性在此确立，配乐编曲与剧中情绪一一对应。</p>
+        </li>
+        <li>
+          <time datetime="2026-10">2026 · 10</time>
+          <h3>第三季《灯亮之时》季终</h3>
+          <p>系列在起点街区完成收官聚会，主题曲《回家的路》演员合唱版发布。至此，美妙人凄系列累计播放突破1.8亿次。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h2 id="cta-title">加入美妙人凄系列的观众通讯</h2>
+          <p>获取下一部番外短篇的开机消息、原声带试听与线下放映活动邀请。每一封通讯都由制作组亲自撰写，不发送与系列无关的内容。</p>
+        </div>
+        <div class="cta-row" style="margin:0">
+          <button class="btn primary" type="button" id="subscribeBtn">订阅播出提醒</button>
+          <button class="btn light-border" type="button" id="copyLinkBtn">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="sec-head" style="margin-inline:auto;text-align:center">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">关于美妙人凄系列的常见问题</h2>
+        <p>如果你第一次听说这个系列，可以从这里开始。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">美妙人凄系列的正确观看顺序是什么？</button>
+          <div class="faq-a"><p>建议按主线顺序观看《雨落之后》《风来之前》《灯亮之时》，再看番外短篇《十二个夜晚》与音乐影像《纸声集》。番外和音乐影像独立成篇，但看过主线后会发现大量互相呼应的细节。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">系列为什么命名为“美妙人凄”？</button>
+          <div class="faq-a"><p>名字来自第一季剧本扉页的一句话：美妙与凄清总是同时发生。美妙人凄系列希望呈现的城市情感并非纯甜或纯苦，而是两者在同一个人身上共存的状态。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">第三季之后还会有新的作品吗？</button>
+          <div class="faq-a"><p>美妙人凄系列的主线三部曲已在2026年收官，但制作组仍在筹备两支持续更新的番外短篇与一张原声带精选。具体开机时间会通过官方通讯第一时间公布。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">可以在哪些平台观看美妙人凄系列？</button>
+          <div class="faq-a"><p>主线三季在合作视频平台正版播出，番外短篇与音乐影像会先在官网与官方账号首发。所有片源均为正版授权，建议通过官方渠道观看以获得完整画质与字幕。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何参与美妙人凄系列的线下活动？</button>
+          <div class="faq-a"><p>系列每季在取景城市举办一次街区放映与走读活动，报名入口在官方通讯中开放。活动规模有限，采取先报名后审核的方式，具体日期以官方通知为准。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <h4>美妙人凄系列</h4>
+        <p class="about">美妙人凄系列是由影像制作团队共同发起的华语都市情感剧与音乐影像企划，专注记录城市里普通人的相遇与告别。我们相信真实的光与声音，比任何修饰都更有力量。</p>
+      </div>
+      <div>
+        <h4>系列内容</h4>
+        <ul>
+          <li><a href="#universes">剧集宇宙</a></li>
+          <li><a href="#dramas">作品列表</a></li>
+          <li><a href="#characters">角色志</a></li>
+          <li><a href="#behind">幕后制作</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>更多了解</h4>
+        <ul>
+          <li><a href="#miles">年度大事</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#main">回到页面顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关注与合作</h4>
+        <ul>
+          <li><a href="#faq">线下放映报名</a></li>
+          <li><a href="#faq">原声带信息</a></li>
+          <li><a href="#faq">媒体采访联系</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 美妙人凄系列 保留所有权利</span>
+      <span>华语都市情感剧 · 音乐影像企划</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="top-btn" id="topBtn" aria-label="回到顶部" type="button">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainnav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 860){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 作品筛选 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.drama');
+  var emptyNote = document.getElementById('emptyNote');
+  var searchInput = document.getElementById('searchInput');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = (card.getAttribute('data-title') + ' ' + card.getAttribute('data-desc') + ' ' + card.textContent).toLowerCase();
+      var matchCat = (activeFilter === 'all') || (cat === activeFilter);
+      var matchKw = kw === '' || text.indexOf(kw) !== -1;
+      var show = matchCat && matchKw;
+      card.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    emptyNote.hidden = shown !== 0;
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 + 收藏 */
+  document.querySelectorAll('.icon-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var cnt = btn.querySelector('.cnt');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var liked = btn.classList.toggle('liked');
+      if(liked){
+        cnt.textContent = base + 1;
+        btn.setAttribute('aria-pressed','true');
+        showToast('已为这部作品点赞');
+      }else{
+        cnt.textContent = base;
+        btn.setAttribute('aria-pressed','false');
+        showToast('已取消点赞');
+      }
+    });
+  });
+  document.querySelectorAll('.icon-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入我的收藏' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      item.classList.toggle('open', !expanded);
+    });
+  });
+
+  /* 订阅提示 + 复制链接 */
+  document.getElementById('subscribeBtn').addEventListener('click', function(){
+    showToast('已记录你的订阅意向，播出提醒将发送至官方通讯');
+  });
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('本页链接已复制到剪贴板');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('请手动复制地址栏链接');
+    }
+  });
+
+  /* 回到顶部 */
+  var topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ topBtn.classList.add('show'); }
+    else{ topBtn.classList.remove('show'); }
+  }, {passive:true});
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 滚动淡入 */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('section .card, section .drama, section .char, section .stat, section .faq-item, .timeline li').forEach(function(el){
+    el.classList.add('fade-in');
+    io.observe(el);
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.meimiaorenqi.example/#website",
+      "name":"美妙人凄系列",
+      "url":"https://www.meimiaorenqi.example/",
+      "description":"美妙人凄系列是华语都市情感剧与音乐影像企划品牌，包含三季主线剧、番外短篇与原创配乐。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://www.meimiaorenqi.example/#org",
+      "name":"美妙人凄系列",
+      "url":"https://www.meimiaorenqi.example/",
+      "description":"美妙人凄系列由影像制作团队共同发起，专注都市情感题材的剧集与音乐影像创作。",
+      "sameAs":["https://www.meimiaorenqi.example/"]
+    },
+    {
+      "@type":"TVSeries",
+      "name":"美妙人凄系列",
+      "url":"https://www.meimiaorenqi.example/#dramas",
+      "description":"美妙人凄系列是以城市生活为底色的连续剧集与音乐影像企划。",
+      "genre":["都市情感","剧情","音乐影像"],
+      "numberOfSeasons":3,
+      "inLanguage":"zh-CN"
+    }
+  ]
+}
+</script>
+</body>
+</html>
